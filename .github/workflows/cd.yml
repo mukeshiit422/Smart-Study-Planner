@@ -1,0 +1,24 @@
+name: CD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install pnpm
+        run: npm i -g pnpm
+      - name: Authenticate AWS
+        # set up aws credentials in repo secrets
+        run: echo "Assume AWS/other deploy steps"
+      - name: Build & push images
+        run: echo "Docker build & push steps here (ECR/ECR Repo)"
+      - name: Deploy infra
+        run: echo "terraform apply -auto-approve (placeholder)"
+
